@@ -33,22 +33,6 @@ function setupDownloadButtons() {
             () => androidButtons.forEach(btn => btn.classList.remove('hidden'))
         ]);
         
-        androidButtons.forEach(btn => {
-            btn.addEventListener('click', function() {
-                trackClick('download_click', {
-                    platform: 'android',
-                    button_location: 'hero_google_play',
-                    user_os: os
-                });
-                const modal = document.getElementById('google-play-modal');
-                if (modal) {
-                    batchDOMOperations([
-                        () => modal.classList.remove('hidden'),
-                        () => { document.body.style.overflow = 'hidden'; }
-                    ]);
-                }
-            });
-        });
     } else {
         // Batch visibility changes to prevent reflow
         batchDOMOperations([
@@ -77,6 +61,7 @@ function setupNavigation() {
         
         batchDOMOperations([
             () => mobileMenu.classList.toggle('hidden'),
+            () => mobileMenuButton.setAttribute('aria-expanded', String(isCurrentlyHidden)),
             () => {
                 if (mobileMenuIcon) {
                     mobileMenuIcon.innerHTML = isCurrentlyHidden ? closeIcon : hamburgerIcon;
@@ -91,6 +76,7 @@ function setupNavigation() {
         link.addEventListener('click', () => {
             batchDOMOperations([
                 () => mobileMenu.classList.add('hidden'),
+                () => mobileMenuButton.setAttribute('aria-expanded', 'false'),
                 () => {
                     if (mobileMenuIcon) {
                         mobileMenuIcon.innerHTML = hamburgerIcon;
@@ -101,47 +87,25 @@ function setupNavigation() {
     });
 }
 
-// Modal setup with optimized DOM manipulation
-function setupModals() {
-    const modalToggles = document.querySelectorAll('[data-modal-toggle]');
-    const modalHides = document.querySelectorAll('[data-modal-hide]');
-    
-    modalToggles.forEach(toggle => {
-        toggle.addEventListener('click', () => {
-            const modalId = toggle.getAttribute('data-modal-target');
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                batchDOMOperations([
-                    () => modal.classList.remove('hidden'),
-                    () => { document.body.style.overflow = 'hidden'; }
-                ]);
-            }
+// Open the Android signup form from either download section or the navigation.
+function setupAndroidForm() {
+    const dialog = document.getElementById('google-play-modal');
+    if (!dialog) return;
+
+    document.querySelectorAll('[data-android-form]').forEach(button => {
+        button.addEventListener('click', () => {
+            trackClick('download_click', {
+                platform: 'android',
+                button_location: button.id,
+                user_os: detectMobileOS()
+            });
+            dialog.showModal();
+            document.body.style.overflow = 'hidden';
         });
     });
-    
-    modalHides.forEach(hide => {
-        hide.addEventListener('click', () => {
-            const modalId = hide.getAttribute('data-modal-hide');
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                batchDOMOperations([
-                    () => modal.classList.add('hidden'),
-                    () => { document.body.style.overflow = ''; }
-                ]);
-            }
-        });
-    });
-    
-    // Close modal when clicking outside
-    document.querySelectorAll('[data-modal-backdrop]').forEach(modal => {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                batchDOMOperations([
-                    () => modal.classList.add('hidden'),
-                    () => { document.body.style.overflow = ''; }
-                ]);
-            }
-        });
+
+    dialog.addEventListener('close', () => {
+        document.body.style.overflow = '';
     });
 }
 
@@ -185,5 +149,5 @@ document.addEventListener('DOMContentLoaded', function() {
     // Critical initializations
     setupDownloadButtons();
     setupNavigation();
-    setupModals();
-}); 
+    setupAndroidForm();
+});

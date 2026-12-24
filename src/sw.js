@@ -1,12 +1,12 @@
-const CACHE_NAME = 'moone-v1';
-const STATIC_CACHE_NAME = 'moone-static-v1';
+const CACHE_NAME = 'moone-v2';
+const STATIC_CACHE_NAME = 'moone-static-v2';
 
 // Resources to cache immediately
 const STATIC_RESOURCES = [
     '/',
     '/dist/output.css',
     '/js/main.js',
-    '/img/dashboard.gif',
+    '/img/moone-v2/dashboard.webp',
     '/img/optimized/moon.webp',
     '/img/moon/moon.png'
 ];
