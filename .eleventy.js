@@ -14,11 +14,11 @@ module.exports = function(eleventyConfig) {
     });
 
     // Add date filter for sitemap
-    eleventyConfig.addFilter("date", function(date, format) {
+    eleventyConfig.addFilter("sitemapDate", function(date) {
         if (date === "now") {
             date = new Date();
         }
-        return DateTime.fromJSDate(date).toFormat(format);
+        return DateTime.fromJSDate(date).toISODate();
     });
 
     // Add filter to extract first image from content

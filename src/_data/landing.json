@@ -1,0 +1,146 @@
+{
+  "fr": {
+    "seo": {
+      "title": "Moone – Suivi du cycle et partage de la fenêtre fertile",
+      "description": "Suis tes règles et les phases de ton cycle avec Moone. Partage ta fenêtre fertile et ta phase avec tes proches, note tes symptômes et retrouve tes tendances."
+    },
+    "nav": {
+      "fertility": "Fenêtre fertile",
+      "circle": "Cercle d’amies",
+      "tracking": "Suivi du cycle",
+      "blog": "Blog",
+      "download": "Télécharger",
+      "menu": "Menu",
+      "language": "Langue",
+      "logoAlt": "Moone Logo"
+    },
+    "hero": {
+      "titleLead": "Ton cycle,",
+      "titleAccent": "compris simplement",
+      "body": "Suis tes règles et les phases de ton cycle. Partage ta fenêtre fertile avec ton ou ta partenaire et garde le lien avec tes amies.",
+      "imageAlt": "Tableau de bord Moone avec la phase du cycle et la date estimée des prochaines règles"
+    },
+    "fertility": {
+      "title": "Partage ta fenêtre fertile",
+      "body": "Retrouve tes jours fertiles estimés dans le calendrier Moone et envoie-les par lien à ton ou ta partenaire. La personne qui reçoit le lien peut consulter les dates et les ajouter à son calendrier.",
+      "calendarAlt": "Calendrier Moone avec les jours fertiles estimés et le bouton de partage",
+      "calendarCaption": "Dans ton calendrier",
+      "shareAlt": "Page du lien partagé avec les jours fertiles et la date estimée d’ovulation",
+      "shareCaption": "À l’ouverture du lien"
+    },
+    "circle": {
+      "title": "Ton cercle d’amies",
+      "body": "Retrouve tes amies par nom ou pseudo, ou invite-les avec un code et partage la phase de ton cycle et les humeurs estimées qui y sont associées. Tu peux désactiver le partage à tout moment.",
+      "imageAlt": "Cercle d’amies Moone avec le réglage de partage et les phases de cycle des amies"
+    },
+    "tracking": {
+      "title": "Suis ton cycle",
+      "body": "Note tes règles, vois ta phase actuelle et retrouve la date estimée de tes prochaines règles. Sur iPhone, tu peux activer des rappels pour tes règles et les changements de phase.",
+      "imageAlt": "Calendrier Moone en mode saisie, avec les dates de règles enregistrées"
+    },
+    "journal": {
+      "title": "Note ce que tu ressens",
+      "body": "Note ton humeur, tes symptômes et tes habitudes dans Le point du jour. Ton rapport te montre ce qui revient le plus et ce qui varie selon ta phase.",
+      "checkInAlt": "Écran Le point du jour avec les humeurs sélectionnées et l’accès au rapport",
+      "checkInCaption": "Le point du jour",
+      "reportAlt": "Rapport avec les habitudes les plus notées et les tendances par phase",
+      "reportCaption": "Ton rapport de suivi"
+    },
+    "recommendations": {
+      "title": "Des conseils pour chaque phase",
+      "body": "Découvre les humeurs estimées pour ta phase et des idées pour bouger, dormir et prendre soin de toi.",
+      "imageAlt": "Recommandations Moone pour la phase folliculaire"
+    },
+    "health": {
+      "title": "Tes rendez-vous au même endroit",
+      "body": "Dans Ma santé, renseigne ta contraception et garde une trace de tes examens gynécologiques, frottis et dépistages d’IST. Retrouve les prochaines échéances en un coup d’œil.",
+      "imageAlt": "Écran Ma santé avec le suivi du cycle et les rendez-vous médicaux"
+    },
+    "download": {
+      "title": "Télécharger Moone gratuitement",
+      "appStore": "Télécharger sur",
+      "googlePlay": "À venir sur",
+      "androidTitle": "Moone sur Android",
+      "close": "Fermer",
+      "formTitle": "Formulaire d’inscription Android Moone"
+    },
+    "footer": {
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions générales",
+      "copyright": "Tous droits réservés.",
+      "disclaimer": "Moone partage des informations éducatives et des outils de soutien. Ce n'est pas un dispositif médical et ne fournit pas de conseils médicaux."
+    }
+  },
+  "en": {
+    "seo": {
+      "title": "Moone – Period Tracker and Fertile Window Sharing",
+      "description": "Track your period and cycle phases with Moone. Share your fertile window and cycle phase with loved ones, log symptoms, and spot patterns."
+    },
+    "nav": {
+      "fertility": "Fertile window",
+      "circle": "Friends circle",
+      "tracking": "Cycle tracking",
+      "blog": "Blog",
+      "download": "Download",
+      "menu": "Menu",
+      "language": "Language",
+      "logoAlt": "Moone logo"
+    },
+    "hero": {
+      "titleLead": "Understand",
+      "titleAccent": "your cycle",
+      "body": "Track your period and cycle phases. Share your fertile window with your partner and stay connected with friends.",
+      "imageAlt": "Moone dashboard showing the current cycle phase and estimated next period date"
+    },
+    "fertility": {
+      "title": "Share your fertile window",
+      "body": "See your estimated fertile days in the Moone calendar and send your partner a link. They can see the dates and add them to their calendar.",
+      "calendarAlt": "Moone calendar showing estimated fertile days and a share button",
+      "calendarCaption": "In your calendar",
+      "shareAlt": "Shared page showing fertile days and the estimated ovulation date",
+      "shareCaption": "When they open the link"
+    },
+    "circle": {
+      "title": "Your circle of friends",
+      "body": "Find friends by name or username, or invite them with a code. Share your cycle phase and the moods you might experience during it. You can turn sharing off anytime.",
+      "imageAlt": "Moone friends circle showing the sharing setting and friends’ cycle phases"
+    },
+    "tracking": {
+      "title": "Track your cycle",
+      "body": "Log your periods, see your current phase, and find out when your next period is expected. On iPhone, you can turn on reminders for periods and phase changes.",
+      "imageAlt": "Moone calendar in edit mode showing logged period dates"
+    },
+    "journal": {
+      "title": "Log how you feel",
+      "body": "Record your mood, symptoms, and habits in the daily check-in. Your report shows what comes up most often and what changes from phase to phase.",
+      "checkInAlt": "Daily check-in screen showing selected moods and a link to the report",
+      "checkInCaption": "Daily check-in",
+      "reportAlt": "Tracking report showing the most frequently logged habits and trends by phase",
+      "reportCaption": "Your tracking report"
+    },
+    "recommendations": {
+      "title": "Tips for every phase",
+      "body": "See how you might feel in your current phase and get ideas for movement, sleep, and self-care.",
+      "imageAlt": "Moone recommendations for the follicular phase"
+    },
+    "health": {
+      "title": "Your appointments in one place",
+      "body": "In My Health, log your birth control and keep track of gynecological exams, Pap tests, and STI screenings. See what’s coming up at a glance.",
+      "imageAlt": "My Health screen showing cycle tracking and medical appointments"
+    },
+    "download": {
+      "title": "Download Moone for free",
+      "appStore": "Download on the",
+      "googlePlay": "Coming to",
+      "androidTitle": "Moone on Android",
+      "close": "Close",
+      "formTitle": "Moone Android waitlist form"
+    },
+    "footer": {
+      "privacy": "Privacy Policy (in French)",
+      "terms": "Terms and Conditions (in French)",
+      "copyright": "All rights reserved.",
+      "disclaimer": "Moone provides educational information and tools to support you. It is not a medical device and does not provide medical advice."
+    }
+  }
+}

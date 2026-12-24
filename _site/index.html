@@ -1,10 +1,49 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            const pageLanguage = document.documentElement.lang;
+            const url = new URL(window.location.href);
+            const selectedLanguage = url.searchParams.get('lang');
+            const storageKey = 'moone-language';
+
+            if (selectedLanguage === pageLanguage) {
+                try {
+                    localStorage.setItem(storageKey, selectedLanguage);
+                    url.searchParams.delete('lang');
+                    history.replaceState(history.state, '', url);
+                } catch {
+                    // The URL keeps the selection if browser storage is unavailable.
+                }
+                return;
+            }
+
+            if (pageLanguage === 'en') return;
+
+            let savedLanguage;
+            try {
+                savedLanguage = localStorage.getItem(storageKey);
+            } catch {
+                // Use the browser language when storage is unavailable.
+            }
+            const browserLanguage = navigator.languages?.[0] || navigator.language || '';
+            const isFrench = /^fr(?:-|$)/i.test(browserLanguage);
+            if (savedLanguage === 'en' || (savedLanguage !== 'fr' && !isFrench)) {
+                url.pathname = '/en/';
+                window.location.replace(url);
+            }
+        })();
+    </script>
     <title>Moone – Suivi du cycle et partage de la fenêtre fertile</title>
-    
+    <link rel="canonical" href="https://getmoone.com/">
+    <link rel="alternate" hreflang="fr" href="https://getmoone.com/">
+    <link rel="alternate" hreflang="en" href="https://getmoone.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://getmoone.com/">
+
     <!-- PWA Meta Tags -->
     <meta name="description" content="Suis tes règles et les phases de ton cycle avec Moone. Partage ta fenêtre fertile et ta phase avec tes proches, note tes symptômes et retrouve tes tendances.">
     <meta name="theme-color" content="#7c3aed">
@@ -13,7 +52,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Moone">
     <link rel="apple-touch-icon" href="/img/moon/moon.png">
-    
+
     <!-- Resource hints for external domains -->
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//www.googletagmanager.com">
@@ -21,8 +60,8 @@
     <link rel="dns-prefetch" href="//client.crisp.chat">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link rel="stylesheet" href="/dist/output.css">
+
+    <link rel="stylesheet" href="/dist/output.css?v=3">
     <style>
         .glass-nav {
             background: rgb(255 255 255 / 0.9);
@@ -93,7 +132,7 @@
 
     <!-- Defer non-critical scripts -->
     <script defer src="//cdn.cookie-script.com/s/bcb8f2d8f394d9e54bf16bef90ad28b4.js"></script>
-    
+
     <!-- Lazy load chat widget -->
     <script>
         window.$crisp=[];
@@ -108,7 +147,7 @@
             }, 3000);
         });
     </script>
-    
+
     <!-- Service Worker Registration -->
     <script>
         if ('serviceWorker' in navigator) {
@@ -130,27 +169,30 @@
         <div class="container mx-auto px-6 flex justify-between items-center max-w-6xl">
             <div class="flex items-center gap-3">
                 <picture>
-                    <source srcset="img/optimized/moon.webp" type="image/webp">
-                    <img src="img/moon/moon.png" alt="Moone Logo" class="h-10 w-10" width="40" height="40">
+                    <source srcset="/img/optimized/moon.webp" type="image/webp">
+                    <img src="/img/moon/moon.png" alt="Moone Logo" class="h-10 w-10" width="40" height="40">
                 </picture>
                 <span class="text-xl font-semibold text-slate-800">Moone</span>
             </div>
 
             <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-8">
+            <div class="hidden lg:flex items-center gap-6">
                 <a href="#features" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Fenêtre fertile</a>
                 <a href="#cercle" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Cercle d’amies</a>
                 <a href="#suivi" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Suivi du cycle</a>
-                <a href="/blog/" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Blog</a>
+                <a href="/blog/" hreflang="fr" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Blog</a>
                 <!-- iOS Download Button -->
                 <a href="https://apps.apple.com/en/app/moone-period-cycle-tracker/id6739633389" id="desktop-download-btn" class="ios-download-btn bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2.5 rounded-full font-medium hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl">Télécharger</a>
                 <!-- Android Download Button -->
                 <button id="desktop-android-btn" type="button" aria-haspopup="dialog" aria-controls="google-play-modal" data-android-form class="android-download-btn bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2.5 rounded-full font-medium hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl hidden">Télécharger</button>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <div class="md:hidden">
-                <button id="mobile-menu-button" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-600">
+            <div class="flex items-center gap-4">
+                <div class="flex rounded-full border border-violet-200 bg-white p-1 text-sm font-semibold" role="group" aria-label="Langue">
+                    <a href="/?lang=fr" lang="fr" hreflang="fr" aria-label="Français" class="rounded-full px-3 py-2 bg-violet-100 text-violet-700" aria-current="page">FR</a>
+                    <a href="/en/?lang=en" lang="en" hreflang="en" aria-label="English" class="rounded-full px-3 py-2 text-slate-600 hover:text-violet-700">EN</a>
+                </div>
+                <button id="mobile-menu-button" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-600 lg:hidden">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
                     </svg>
@@ -159,12 +201,12 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-md border-t border-white/20">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/90 backdrop-blur-md border-t border-white/20">
             <div class="px-6 py-4 space-y-3">
                 <a href="#features" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Fenêtre fertile</a>
                 <a href="#cercle" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Cercle d’amies</a>
                 <a href="#suivi" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Suivi du cycle</a>
-                <a href="/blog/" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Blog</a>
+                <a href="/blog/" hreflang="fr" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Blog</a>
                 <a href="https://apps.apple.com/en/app/moone-period-cycle-tracker/id6739633389" id="mobile-download-btn" class="ios-download-btn inline-block bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2.5 rounded-full font-medium hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg">Télécharger</a>
                 <button id="mobile-android-btn" type="button" aria-haspopup="dialog" aria-controls="google-play-modal" data-android-form class="android-download-btn hidden bg-violet-700 text-white px-6 py-2.5 rounded-full font-medium">Télécharger</button>
             </div>
@@ -337,19 +379,19 @@
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
                 <div class="flex items-center gap-3">
                     <picture>
-                        <source srcset="img/optimized/moon.webp" type="image/webp">
-                        <img src="img/moon/moon.png" alt="Moone Logo" class="h-10 w-10" width="40" height="40">
+                        <source srcset="/img/optimized/moon.webp" type="image/webp">
+                        <img src="/img/moon/moon.png" alt="Moone Logo" class="h-10 w-10" width="40" height="40">
                     </picture>
                     <span class="text-xl font-semibold text-slate-800">Moone</span>
                 </div>
                 <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
-                    <a href="/PrivacyPolicy/" class="text-slate-600 hover:text-purple-600 transition-colors">Politique de confidentialité</a>
-                    <a href="/TermsandConditions/" class="text-slate-600 hover:text-purple-600 transition-colors">Conditions générales</a>
+                    <a href="/PrivacyPolicy/" hreflang="fr" class="text-slate-600 hover:text-purple-600 transition-colors">Politique de confidentialité</a>
+                    <a href="/TermsandConditions/" hreflang="fr" class="text-slate-600 hover:text-purple-600 transition-colors">Conditions générales</a>
                 </div>
             </div>
             <div class="mt-12 pt-8 border-t border-gray-200/50 text-center space-y-2">
                 <p class="text-slate-600">&copy; 2024 Moone. Tous droits réservés.</p>
-                <p class="text-sm text-slate-500">Moone partage des informations éducatives et des outils de soutien. Ce n'est pas un dispositif médical et ne fournit pas de conseils médicaux.</p>
+                <p class="text-sm text-slate-500">Moone partage des informations éducatives et des outils de soutien. Ce n&#39;est pas un dispositif médical et ne fournit pas de conseils médicaux.</p>
             </div>
         </div>
     </footer>

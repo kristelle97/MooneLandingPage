@@ -2,6 +2,7 @@
 module.exports = {
   content: [
     "./src/**/*.{html,js,jsx,ts,tsx,vue}",
+    "./src/_includes/layouts/landing.njk",
     "./index.html",
     "./*.html",
     "./_includes/**/*.{html,js,md}",

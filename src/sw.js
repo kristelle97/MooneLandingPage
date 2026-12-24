@@ -1,10 +1,11 @@
-const CACHE_NAME = 'moone-v2';
-const STATIC_CACHE_NAME = 'moone-static-v2';
+const CACHE_NAME = 'moone-v4';
+const STATIC_CACHE_NAME = 'moone-static-v4';
 
 // Resources to cache immediately
 const STATIC_RESOURCES = [
     '/',
-    '/dist/output.css',
+    '/en/',
+    '/dist/output.css?v=3',
     '/js/main.js',
     '/img/moone-v2/dashboard.webp',
     '/img/optimized/moon.webp',
@@ -106,17 +107,22 @@ self.addEventListener('fetch', (event) => {
     
     // Handle static resources
     if (event.request.method === 'GET') {
+        // Both landing pages serve the same HTML with or without query parameters.
+        const isLandingNavigation = event.request.mode === 'navigate' &&
+            url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/en/');
+        const cacheRequest = isLandingNavigation ? url.pathname : event.request;
         event.respondWith(
-            caches.match(event.request).then((cachedResponse) => {
+            caches.match(cacheRequest).then((cachedResponse) => {
                 return cachedResponse || fetch(event.request).then((response) => {
                     // Only cache successful responses
                     if (response.status === 200) {
                         const responseClone = response.clone();
-                        const cacheToUse = STATIC_RESOURCES.includes(url.pathname) ? 
+                        const resourcePath = isLandingNavigation ? url.pathname : url.pathname + url.search;
+                        const cacheToUse = STATIC_RESOURCES.includes(resourcePath) ?
                             STATIC_CACHE_NAME : CACHE_NAME;
                         
                         caches.open(cacheToUse).then((cache) => {
-                            cache.put(event.request, responseClone);
+                            cache.put(cacheRequest, responseClone);
                         });
                     }
                     return response;
@@ -154,4 +160,4 @@ self.addEventListener('push', (event) => {
             self.registration.showNotification('Moone', options)
         );
     }
-}); 
+});

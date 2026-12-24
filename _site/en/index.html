@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            const pageLanguage = document.documentElement.lang;
+            const url = new URL(window.location.href);
+            const selectedLanguage = url.searchParams.get('lang');
+            const storageKey = 'moone-language';
+
+            if (selectedLanguage === pageLanguage) {
+                try {
+                    localStorage.setItem(storageKey, selectedLanguage);
+                    url.searchParams.delete('lang');
+                    history.replaceState(history.state, '', url);
+                } catch {
+                    // The URL keeps the selection if browser storage is unavailable.
+                }
+                return;
+            }
+
+            if (pageLanguage === 'en') return;
+
+            let savedLanguage;
+            try {
+                savedLanguage = localStorage.getItem(storageKey);
+            } catch {
+                // Use the browser language when storage is unavailable.
+            }
+            const browserLanguage = navigator.languages?.[0] || navigator.language || '';
+            const isFrench = /^fr(?:-|$)/i.test(browserLanguage);
+            if (savedLanguage === 'en' || (savedLanguage !== 'fr' && !isFrench)) {
+                url.pathname = '/en/';
+                window.location.replace(url);
+            }
+        })();
+    </script>
+    <title>Moone – Period Tracker and Fertile Window Sharing</title>
+    <link rel="canonical" href="https://getmoone.com/en/">
+    <link rel="alternate" hreflang="fr" href="https://getmoone.com/">
+    <link rel="alternate" hreflang="en" href="https://getmoone.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://getmoone.com/">
+
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Track your period and cycle phases with Moone. Share your fertile window and cycle phase with loved ones, log symptoms, and spot patterns.">
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Moone">
+    <link rel="apple-touch-icon" href="/img/moon/moon.png">
+
+    <!-- Resource hints for external domains -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//www.googletagmanager.com">
+    <link rel="dns-prefetch" href="//cdn.cookie-script.com">
+    <link rel="dns-prefetch" href="//client.crisp.chat">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="/dist/output.css?v=3">
+    <style>
+        .glass-nav {
+            background: rgb(255 255 255 / 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #ede9fe;
+        }
+
+        .moone-stage {
+            display: grid;
+            place-items: center;
+            border-radius: clamp(1.5rem, 5vw, 3rem);
+            padding: clamp(1rem, 4vw, 2.5rem);
+        }
+
+        .hero-stage {
+            background: radial-gradient(ellipse, #f8f5ff 0%, #ddd2ff 100%);
+        }
+
+        .paired-stage {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: clamp(0.65rem, 2vw, 1.25rem);
+            background: #f2edfc;
+        }
+
+        .paired-stage figure {
+            min-width: 0;
+            text-align: center;
+        }
+
+        .paired-stage figcaption {
+            margin-top: 0.65rem;
+            color: #51456a;
+            font-size: 0.8rem;
+        }
+
+        .feature-stage {
+            background: #e7ddff;
+        }
+
+        .moone-screen {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: clamp(2px, 0.45vw, 5px) solid #272038;
+            border-radius: clamp(0.8rem, 3vw, 2rem);
+            box-shadow: 0 14px 28px rgb(42 25 81 / 0.18);
+        }
+
+        .hero-screen,
+        .feature-screen {
+            max-width: 16rem;
+        }
+    </style>
+
+    <!-- Optimized font loading -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+
+    <!-- Async Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZSVEQDDT1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2ZSVEQDDT1');
+    </script>
+
+    <!-- Defer non-critical scripts -->
+    <script defer src="//cdn.cookie-script.com/s/bcb8f2d8f394d9e54bf16bef90ad28b4.js"></script>
+
+    <!-- Lazy load chat widget -->
+    <script>
+        window.$crisp=[];
+        window.CRISP_WEBSITE_ID="c638e7df-d51a-4454-8b59-69d62961774d";
+        // Load Crisp after page load
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var d=document,s=d.createElement("script");
+                s.src="https://client.crisp.chat/l.js";
+                s.async=1;
+                d.getElementsByTagName("head")[0].appendChild(s);
+            }, 3000);
+        });
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</head>
+<body style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300 ease-in-out glass-nav">
+        <div class="container mx-auto px-6 flex justify-between items-center max-w-6xl">
+            <div class="flex items-center gap-3">
+                <picture>
+                    <source srcset="/img/optimized/moon.webp" type="image/webp">
+                    <img src="/img/moon/moon.png" alt="Moone logo" class="h-10 w-10" width="40" height="40">
+                </picture>
+                <span class="text-xl font-semibold text-slate-800">Moone</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-6">
+                <a href="#features" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Fertile window</a>
+                <a href="#cercle" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Friends circle</a>
+                <a href="#suivi" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Cycle tracking</a>
+                <a href="/blog/" hreflang="fr" class="text-slate-600 hover:text-purple-600 transition-colors font-medium">Blog</a>
+                <!-- iOS Download Button -->
+                <a href="https://apps.apple.com/en/app/moone-period-cycle-tracker/id6739633389" id="desktop-download-btn" class="ios-download-btn bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2.5 rounded-full font-medium hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl">Download</a>
+                <!-- Android Download Button -->
+                <button id="desktop-android-btn" type="button" aria-haspopup="dialog" aria-controls="google-play-modal" data-android-form class="android-download-btn bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2.5 rounded-full font-medium hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl hidden">Download</button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex rounded-full border border-violet-200 bg-white p-1 text-sm font-semibold" role="group" aria-label="Language">
+                    <a href="/?lang=fr" lang="fr" hreflang="fr" aria-label="Français" class="rounded-full px-3 py-2 text-slate-600 hover:text-violet-700">FR</a>
+                    <a href="/en/?lang=en" lang="en" hreflang="en" aria-label="English" class="rounded-full px-3 py-2 bg-violet-100 text-violet-700" aria-current="page">EN</a>
+                </div>
+                <button id="mobile-menu-button" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-600 lg:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/90 backdrop-blur-md border-t border-white/20">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#features" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Fertile window</a>
+                <a href="#cercle" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Friends circle</a>
+                <a href="#suivi" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Cycle tracking</a>
+                <a href="/blog/" hreflang="fr" class="block text-slate-600 hover:text-purple-600 transition-colors font-medium">Blog</a>
+                <a href="https://apps.apple.com/en/app/moone-period-cycle-tracker/id6739633389" id="mobile-download-btn" class="ios-download-btn inline-block bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2.5 rounded-full font-medium hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg">Download</a>
+                <button id="mobile-android-btn" type="button" aria-haspopup="dialog" aria-controls="google-play-modal" data-android-form class="android-download-btn hidden bg-violet-700 text-white px-6 py-2.5 rounded-full font-medium">Download</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="overflow-hidden bg-gradient-to-b from-violet-100 via-violet-50 to-white pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="hero-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
+                <div>
+                    <h1 id="hero-title" class="max-w-xl text-5xl font-bold leading-none tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+                        Understand <span class="text-violet-700">your cycle</span>
+                    </h1>
+                    <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600 sm:text-xl">
+                        Track your period and cycle phases. Share your fertile window with your partner and stay connected with friends.
+                    </p>
+                    <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                        <a href="https://apps.apple.com/en/app/moone-period-cycle-tracker/id6739633389" class="group bg-slate-900 text-white rounded-2xl px-6 py-4 flex items-center justify-center gap-4 hover:bg-slate-800 transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:min-w-[200px] sm:w-auto">
+                            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                            </svg>
+                            <div class="flex flex-col items-center sm:items-start">
+                                <div class="text-xs opacity-80">Download on the</div>
+                                <div class="text-lg font-semibold">App Store</div>
+                            </div>
+                        </a>
+                        <button id="google-play-button" type="button" aria-haspopup="dialog" aria-controls="google-play-modal" data-android-form class="group bg-slate-900 text-white rounded-2xl px-6 py-4 flex items-center justify-center gap-4 hover:bg-slate-800 transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:min-w-[200px] sm:w-auto">
+                            <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                            </svg>
+                            <div class="flex flex-col items-center sm:items-start">
+                                <div class="text-xs opacity-80">Coming to</div>
+                                <div class="text-lg font-semibold">Google Play</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="moone-stage hero-stage">
+                    <img class="moone-screen hero-screen" src="/img/moone-v2/dashboard.webp" alt="Moone dashboard showing the current cycle phase and estimated next period date" width="780" height="1688" fetchpriority="high">
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="scroll-mt-28 bg-white py-16 md:py-24" aria-labelledby="fertility-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-5 lg:gap-12">
+                <div class="lg:col-span-2">
+                    <h2 id="fertility-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Share your fertile window</h2>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">
+                        See your estimated fertile days in the Moone calendar and send your partner a link. They can see the dates and add them to their calendar.
+                    </p>
+                </div>
+                <div class="moone-stage paired-stage lg:col-span-3">
+                    <figure>
+                        <img class="moone-screen" src="/img/moone-v2/calendar.webp" alt="Moone calendar showing estimated fertile days and a share button" width="780" height="1688" loading="lazy">
+                        <figcaption>In your calendar</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="moone-screen" src="/img/moone-v2/fertility-share.webp" alt="Shared page showing fertile days and the estimated ovulation date" width="780" height="1688" loading="lazy">
+                        <figcaption>When they open the link</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="cercle" class="scroll-mt-24 bg-violet-50 py-16 md:py-24" aria-labelledby="circle-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-2 lg:gap-20">
+                <div class="lg:col-start-2 lg:row-start-1">
+                    <h2 id="circle-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Your circle of friends</h2>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">
+                        Find friends by name or username, or invite them with a code. Share your cycle phase and the moods you might experience during it. You can turn sharing off anytime.
+                    </p>
+                </div>
+                <div class="moone-stage feature-stage lg:col-start-1 lg:row-start-1">
+                    <img class="moone-screen feature-screen" src="/img/moone-v2/friend-circle.webp" alt="Moone friends circle showing the sharing setting and friends’ cycle phases" width="780" height="1688" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="suivi" class="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="tracking-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <h2 id="tracking-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Track your cycle</h2>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">
+                        Log your periods, see your current phase, and find out when your next period is expected. On iPhone, you can turn on reminders for periods and phase changes.
+                    </p>
+                </div>
+                <div class="moone-stage feature-stage">
+                    <img class="moone-screen feature-screen" src="/img/moone-v2/cycle-log.webp" alt="Moone calendar in edit mode showing logged period dates" width="780" height="1688" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="journal" class="scroll-mt-24 bg-violet-50 py-16 md:py-24" aria-labelledby="journal-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-5 lg:gap-12">
+                <div class="lg:col-span-2 lg:col-start-4 lg:row-start-1">
+                    <h2 id="journal-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Log how you feel</h2>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">
+                        Record your mood, symptoms, and habits in the daily check-in. Your report shows what comes up most often and what changes from phase to phase.
+                    </p>
+                </div>
+                <div class="moone-stage paired-stage lg:col-span-3 lg:col-start-1 lg:row-start-1">
+                    <figure>
+                        <img class="moone-screen" src="/img/moone-v2/daily-log.webp" alt="Daily check-in screen showing selected moods and a link to the report" width="780" height="1688" loading="lazy">
+                        <figcaption>Daily check-in</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="moone-screen" src="/img/moone-v2/tracking-report.webp" alt="Tracking report showing the most frequently logged habits and trends by phase" width="780" height="1688" loading="lazy">
+                        <figcaption>Your tracking report</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="conseils" class="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="recommendations-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <h2 id="recommendations-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Tips for every phase</h2>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">
+                        See how you might feel in your current phase and get ideas for movement, sleep, and self-care.
+                    </p>
+                </div>
+                <div class="moone-stage feature-stage">
+                    <img class="moone-screen feature-screen" src="/img/moone-v2/recommendations.webp" alt="Moone recommendations for the follicular phase" width="780" height="1688" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="sante" class="scroll-mt-24 bg-violet-50 py-16 md:py-24" aria-labelledby="health-title">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-2 lg:gap-20">
+                <div class="lg:col-start-2 lg:row-start-1">
+                    <h2 id="health-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Your appointments in one place</h2>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">
+                        In My Health, log your birth control and keep track of gynecological exams, Pap tests, and STI screenings. See what’s coming up at a glance.
+                    </p>
+                </div>
+                <div class="moone-stage feature-stage lg:col-start-1 lg:row-start-1">
+                    <img class="moone-screen feature-screen" src="/img/moone-v2/health.webp" alt="My Health screen showing cycle tracking and medical appointments" width="780" height="1688" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="telecharger" class="scroll-mt-24 bg-white px-6 py-20 text-center md:py-28" aria-labelledby="download-title">
+            <h2 id="download-title" class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Download Moone for free</h2>
+            <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+                <a href="https://apps.apple.com/en/app/moone/id6739633389?l=en-US" class="group bg-slate-900 text-white rounded-2xl px-6 py-4 flex items-center justify-center gap-4 hover:bg-slate-800 transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:min-w-[200px] sm:w-auto">
+                    <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                    </svg>
+                    <div class="flex flex-col items-center sm:items-start">
+                        <div class="text-xs opacity-80">Download on the</div>
+                        <div class="text-lg font-semibold">App Store</div>
+                    </div>
+                </a>
+                <button id="google-play-button-2" type="button" aria-haspopup="dialog" aria-controls="google-play-modal" data-android-form class="group bg-slate-900 text-white rounded-2xl px-6 py-4 flex items-center justify-center gap-4 hover:bg-slate-800 transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:min-w-[200px] sm:w-auto">
+                    <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                    </svg>
+                    <div class="flex flex-col items-center sm:items-start">
+                        <div class="text-xs opacity-80">Coming to</div>
+                        <div class="text-lg font-semibold">Google Play</div>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 border-t border-gray-200/50 py-16">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <picture>
+                        <source srcset="/img/optimized/moon.webp" type="image/webp">
+                        <img src="/img/moon/moon.png" alt="Moone logo" class="h-10 w-10" width="40" height="40">
+                    </picture>
+                    <span class="text-xl font-semibold text-slate-800">Moone</span>
+                </div>
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                    <a href="/PrivacyPolicy/" hreflang="fr" class="text-slate-600 hover:text-purple-600 transition-colors">Privacy Policy (in French)</a>
+                    <a href="/TermsandConditions/" hreflang="fr" class="text-slate-600 hover:text-purple-600 transition-colors">Terms and Conditions (in French)</a>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-200/50 text-center space-y-2">
+                <p class="text-slate-600">&copy; 2024 Moone. All rights reserved.</p>
+                <p class="text-sm text-slate-500">Moone provides educational information and tools to support you. It is not a medical device and does not provide medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="google-play-modal" aria-labelledby="android-form-title" class="m-auto max-h-[90dvh] w-11/12 max-w-2xl overflow-auto rounded-3xl bg-white p-5 shadow-xl backdrop:bg-slate-950/55">
+        <div class="mb-4 flex items-center justify-between gap-4">
+            <h2 id="android-form-title" class="text-xl font-semibold text-slate-900">Moone on Android</h2>
+            <form method="dialog">
+                <button type="submit" class="rounded-full bg-violet-100 px-4 py-2 text-sm font-medium text-violet-900">Close</button>
+            </form>
+        </div>
+        <iframe title="Moone Android waitlist form" class="w-full border-0" height="600" id="my-form-1lhu04" src="https://opnform.com/forms/my-form-1lhu04" loading="lazy"></iframe>
+        <script onload="initEmbed('my-form-1lhu04')" src="https://opnform.com/widgets/iframe.min.js" defer></script>
+    </dialog>
+
+    <!-- Load main JavaScript file -->
+    <script src="/js/main.js" defer></script>
+</body>
+</html>

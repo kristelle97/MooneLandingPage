@@ -2,22 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getmoone.com/</loc>
-    <lastmod>YYYY-02-Feb 22, 2026</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://getmoone.com/en/</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://getmoone.com/blog/</loc>
-    <lastmod>YYYY-02-Feb 22, 2026</lastmod>
+    <lastmod>2026-02-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://getmoone.com/PrivacyPolicy/</loc>
-    <lastmod>YYYY-02-Feb 22, 2026</lastmod>
+    <lastmod>2026-02-22</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://getmoone.com/TermsandConditions/</loc>
-    <lastmod>YYYY-02-Feb 22, 2026</lastmod>
+    <lastmod>2026-02-22</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
